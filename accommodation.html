@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>住宿｜長野滑雪×東京之旅</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="header"></header>
+<nav id="nav"></nav>
+<main id="app"></main>
+<script src="data.js"></script>
+<script>
+const nights = DATA.hotels.reduce((s,h) => s + h.nights, 0);
+$("#app").innerHTML = `<h2>住宿</h2>
+  <div class="notice">🏨 共 ${nights} 晚。日本飯店多為 15:00 後入住、10:00–11:00 前退房，可先寄放行李。</div>
+  ${DATA.hotels.map(h => `
+    <div class="card">
+      <div>${tag(h.area)}<b>${esc(h.name)}</b></div>
+      <div class="row"><span class="k">入住</span>${esc(h.in)} → 退房 ${esc(h.out)}（${h.nights} 晚）</div>
+      <div class="row"><span class="k">地址</span>${esc(h.addr)}</div>
+      <div class="row"><span class="k">電話</span>${esc(h.tel)}</div>
+      <div class="row"><span class="k">訂房代號</span>${esc(h.code)}</div>
+      <div class="row"><span class="k">備註</span>${esc(h.note)}</div>
+      ${h.addr !== "待填" ? `<a class="btn" target="_blank" href="${mapQ(h.name + " " + h.addr)}">📍 Google 地圖</a>` : ""}
+    </div>`).join("")}`;
+</script>
+</body>
+</html>
