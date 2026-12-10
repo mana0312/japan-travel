@@ -1,31 +1,45 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>日本旅遊指南</title>
-<link rel="stylesheet" href="css/style.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>首頁｜長野滑雪×東京之旅</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>日本旅遊指南</header>
-<nav>
-  <a href="index.html" class="active">首頁</a>
-  <a href="hokkaido.html">北海道</a>
-  <a href="nagano.html">長野</a>
-</nav>
+<header id="header"></header>
+<nav id="nav"></nav>
+<main id="app"></main>
+<script src="data.js"></script>
+<script>
+const now = new Date(), start = dayDate(0), end = dayDate(DATA.days.length - 1);
+const diff = Math.ceil((start - now) / 864e5);
+let status;
+if (diff > 0) {
+  status = `<div class="muted">距離出發還有</div><div class="count">${diff} 天</div>`;
+} else if (now < new Date(end.getTime() + 864e5)) {
+  const idx = Math.floor((now - start) / 864e5);
+  status = `<div class="muted">旅程進行中・今天是 D${idx+1}</div>
+    <div class="count" style="font-size:24px">${esc(DATA.days[idx].title)}</div>
+    <a class="btn" href="itineraries.html?day=${idx+1}">查看今日行程 →</a>`;
+} else {
+  status = `<div class="count" style="font-size:24px">旅程結束，歡迎回家！</div>`;
+}
 
-<div class="container">
-  <div class="section"><h2>選擇地區</h2><p>每個地區一個頁面，可再切換城市、分類與搜尋景點。</p></div>
-  <div class="region-grid">
-    <a class="region-card" href="hokkaido.html#sapporo">
-      <h3>北海道</h3>
-      <p>札幌・小樽・函館｜滑雪、溫泉、海鮮、夜景</p>
-    </a>
-    <a class="region-card" href="nagano.html">
-      <h3>長野</h3>
-      <p>滑雪場與日本阿爾卑斯山景</p>
-    </a>
+const t = countPack(loadPack());
+const pct = t.all ? Math.round(t.done / t.all * 100) : 0;
+
+$("#app").innerHTML = `
+  <div class="card">${status}</div>
+  <div class="card">
+    <div class="row"><span class="k">日期</span>${fmt(start)} – ${fmt(end)}</div>
+    <div class="row"><span class="k">長野</span>D1–D5 白馬滑雪・善光寺・地獄谷</div>
+    <div class="row"><span class="k">東京</span>D6–D10 淺草・豐洲・澀谷・新宿</div>
+    <div class="row"><span class="k">行李</span>已完成 ${t.done}/${t.all} 項（${pct}%）</div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
   </div>
-</div>
+  <div class="grid">${PAGES.slice(1).map(([f,ic,l]) =>
+    `<a class="tile" href="${f}"><span>${ic}</span>${l}</a>`).join("")}</div>`;
+</script>
 </body>
 </html>
