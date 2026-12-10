@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>班機｜長野滑雪×東京之旅</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="header"></header>
+<nav id="nav"></nav>
+<main id="app"></main>
+<script src="data.js"></script>
+<script>
+$("#app").innerHTML = `<h2>班機</h2>
+  <div class="notice">🛫 國際線建議起飛前 2.5–3 小時抵達機場；行動電源與鋰電池必須隨身攜帶，不可托運。</div>
+  ${DATA.flights.map(f => `
+    <div class="card">
+      <div><span class="tag plain">${esc(f.type)}</span><b>${esc(f.date)}　${esc(f.no)}</b></div>
+      <div class="row"><span class="k">出發</span>${esc(f.from)}　${esc(f.dep)}</div>
+      <div class="row"><span class="k">抵達</span>${esc(f.to)}　${esc(f.arr)}</div>
+      <div class="row"><span class="k">航廈</span>${esc(f.terminal)}</div>
+      <div class="row"><span class="k">訂位代號</span>${esc(f.code)}</div>
+    </div>`).join("")}`;
+</script>
+</body>
+</html>
