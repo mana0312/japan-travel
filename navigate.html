@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>路線規劃｜長野滑雪×東京之旅</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="header"></header>
+<nav id="nav"></nav>
+<main id="app"></main>
+<script src="data.js"></script>
+<script>
+let filter = "all";
+const days = ["all", ...new Set(DATA.routes.map(r => r.day))];
+
+function draw(){
+  const list = DATA.routes.filter(r => filter === "all" || r.day === filter);
+  $("#app").innerHTML = `<h2>路線規劃</h2>
+    <div class="notice">🚄 北陸新幹線建議事先劃位；長野↔白馬巴士雪季常滿，可先上網預約。</div>
+    <div class="chips">${days.map(d =>
+      `<button class="chip ${filter===d?"on":""}" data-f="${d}">${d==="all"?"全部":d}</button>`).join("")}</div>
+    ${list.map(r => `
+      <div class="card">
+        <div class="muted">${esc(r.day)}</div>
+        <b>${esc(r.from)} → ${esc(r.to)}</b>
+        <div class="row"><span class="k">交通</span>${esc(r.how)}</div>
+        <div class="row"><span class="k">時間</span>${esc(r.time)}</div>
+        <a class="btn" target="_blank" href="${mapDir(r.from, r.to)}">🗺️ 開啟路線</a>
+      </div>`).join("")}`;
+  document.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { filter = b.dataset.f; draw(); });
+}
+draw();
+</script>
+</body>
+</html>
