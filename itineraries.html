@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>行程表｜長野滑雪×東京之旅</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="header"></header>
+<nav id="nav"></nav>
+<main id="app"></main>
+<script src="data.js"></script>
+<script>
+const q = parseInt(new URLSearchParams(location.search).get("day"), 10);
+let cur = (q >= 1 && q <= DATA.days.length) ? q - 1 : 0;
+
+function draw(){
+  const d = DATA.days[cur];
+  $("#app").innerHTML = `<h2>行程表（${fmt(dayDate(0))} – ${fmt(dayDate(DATA.days.length-1))}）</h2>
+    <div class="chips">${DATA.days.map((x,i) =>
+      `<button class="chip ${i===cur?"on":""}" data-d="${i}">D${i+1} ${fmt(dayDate(i))}</button>`).join("")}</div>
+    <div class="card">
+      <div>${tag(d.area)}<span class="muted">Day ${cur+1}・${fmt(dayDate(cur))}</span></div>
+      <h2 style="margin:6px 0 12px">${esc(d.title)}</h2>
+      <ul class="timeline">${d.items.map(([t,x]) => `<li><b>${esc(t)}</b> ${esc(x)}</li>`).join("")}</ul>
+    </div>
+    <h2>全部行程總覽</h2>
+    ${DATA.days.map((x,i) => `
+      <div class="card" style="cursor:pointer" data-d="${i}">
+        ${tag(x.area)}<b>D${i+1} ${fmt(dayDate(i))}</b>
+        <div class="muted">${esc(x.title)}</div>
+      </div>`).join("")}`;
+  document.querySelectorAll("[data-d]").forEach(el => el.onclick = () => {
+    cur = +el.dataset.d; draw(); window.scrollTo(0,0);
+  });
+  const on = document.querySelector(".chip.on");
+  if (on) on.scrollIntoView({ inline:"center", block:"nearest" });
+}
+draw();
+</script>
+</body>
+</html>
