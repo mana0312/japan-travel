@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>行李｜長野滑雪×東京之旅</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="header"></header>
+<nav id="nav"></nav>
+<main id="app"></main>
+<script src="data.js"></script>
+<script>
+let pack = loadPack();
+
+function draw(){
+  const list = allPackItems(pack), t = countPack(pack);
+  const pct = t.all ? Math.round(t.done / t.all * 100) : 0;
+  const cats = [...new Set(list.map(i => i.cat))];
+
+  $("#app").innerHTML = `<h2>行李整理進度</h2>
+    <div class="card"><b>整體進度 ${pct}%</b>（${t.done}/${t.all}）
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <button class="btn" id="reset">全部重設</button>
+    </div>
+    ${cats.map(cat => {
+      const items = list.filter(i => i.cat === cat);
+      const d = items.filter(i => pack.checked[i.id]).length;
+      return `<div class="card"><b>${esc(cat)}</b> <span class="muted">${d}/${items.length}</span>
+        <div class="bar"><i style="width:${d/items.length*100}%"></i></div>
+        ${items.map(i => `<label class="pack-item ${pack.checked[i.id]?"done":""}">
+          <input type="checkbox" data-id="${esc(i.id)}" ${pack.checked[i.id]?"checked":""}>
+          <span>${esc(i.name)}</span>
+          ${i.custom ? `<button class="del" data-del="${esc(i.id)}">×</button>` : ""}
+        </label>`).join("")}
+      </div>`;
+    }).join("")}
+    <div class="card"><b>新增物品</b>
+      <div class="add">
+        <select id="newCat">${Object.keys(DATA.packing).map(c => `<option>${esc(c)}</option>`).join("")}<option>其他</option></select>
+        <input id="newItem" placeholder="例如：自拍棒">
+        <button id="addBtn">新增</button>
+      </div>
+    </div>`;
+
+  document.querySelectorAll("[data-id]").forEach(cb => cb.onchange = () => {
+    pack.checked[cb.dataset.id] = cb.checked; savePack(pack); draw();
+  });
+  document.querySelectorAll("[data-del]").forEach(b => b.onclick = e => {
+    e.preventDefault();
+    const id = b.dataset.del;
+    pack.custom = pack.custom.filter(c => c.id !== id);
+    delete pack.checked[id];
+    savePack(pack); draw();
+  });
+  $("#addBtn").onclick = () => {
+    const name = $("#newItem").value.trim(); if (!name) return;
+    pack.custom.push({ id: "c" + Date.now(), cat: $("#newCat").value, name });
+    savePack(pack); draw();
+  };
+  $("#newItem").onkeydown = e => { if (e.key === "Enter") $("#addBtn").click(); };
+  $("#reset").onclick = () => {
+    if (confirm("確定要清除所有勾選嗎？")) { pack.checked = {}; savePack(pack); draw(); }
+  };
+}
+draw();
+</script>
+</body>
+</html>
