@@ -271,24 +271,46 @@ function renderLayout(){
   if (active) active.scrollIntoView({ inline:"center", block:"nearest" });
 }
 
-/* 景點、餐廳共用列表 */
+/* 景點、餐廳共用列表（含分區篩選＋搜尋） */
 function renderPlaces(title, list){
-  let filter = "all";
+  let area = "all", cat = "all", q = "";
+  const inArea = p => area === "all" || p.area === area;
+
+  const card = p => `
+    <div class="card">
+      <div>${tag(p.area)}<b>${esc(p.name)}</b></div>
+      <div class="row"><span class="k">地址</span>${esc(p.addr)}</div>
+      <div class="row"><span class="k">營業時間</span>${esc(p.hours)}</div>
+      <div class="row"><span class="k">公休</span>${esc(p.closed)}</div>
+      ${p.note ? `<div class="row"><span class="k">備註</span>${esc(p.note)}</div>` : ""}
+      <a class="btn" target="_blank" href="${mapQ(p.name + " " + p.addr)}">📍 Google 地圖</a>
+    </div>`;
+
+  const drawList = () => {
+    const kw = q.trim().toLowerCase();
+    const items = list.filter(p =>
+      inArea(p) && (cat === "all" || p.cat === cat) &&
+      (!kw || (p.name + p.addr + (p.note || "")).toLowerCase().includes(kw)));
+    $("#list").innerHTML =
+      `<div class="muted" style="margin-bottom:10px">共 ${items.length} 筆</div>` +
+      (items.map(card).join("") || `<div class="card muted">找不到符合的項目</div>`);
+  };
+
   const draw = () => {
-    const items = list.filter(p => filter==="all" || p.area===filter);
+    const cats = [...new Set(list.filter(p => p.cat && inArea(p)).map(p => p.cat))];
     $("#app").innerHTML = `<h2>${title}</h2>${NOTICE}
       <div class="chips">${[["all","全部"],["nagano","長野"],["tokyo","東京"]].map(([k,l]) =>
-        `<button class="chip ${filter===k?"on":""}" data-f="${k}">${l}</button>`).join("")}</div>
-      ${items.map(p => `
-        <div class="card">
-          <div>${tag(p.area)}<b>${esc(p.name)}</b></div>
-          <div class="row"><span class="k">地址</span>${esc(p.addr)}</div>
-          <div class="row"><span class="k">營業時間</span>${esc(p.hours)}</div>
-          <div class="row"><span class="k">公休</span>${esc(p.closed)}</div>
-          ${p.note ? `<div class="row"><span class="k">備註</span>${esc(p.note)}</div>` : ""}
-          <a class="btn" target="_blank" href="${mapQ(p.name + " " + p.addr)}">📍 Google 地圖</a>
-        </div>`).join("")}`;
-    document.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { filter = b.dataset.f; draw(); });
+        `<button class="chip ${area===k?"on":""}" data-a="${k}">${l}</button>`).join("")}</div>
+      ${cats.length > 1 ? `<div class="chips">
+        <button class="chip ${cat==="all"?"on":""}" data-c="all">全部區域</button>
+        ${cats.map(c => `<button class="chip ${cat===c?"on":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("")}
+      </div>` : ""}
+      <input class="search" id="q" type="search" placeholder="搜尋名稱或地址…" value="${esc(q)}">
+      <div id="list"></div>`;
+    document.querySelectorAll("[data-a]").forEach(b => b.onclick = () => { area = b.dataset.a; cat = "all"; draw(); });
+    document.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { cat = b.dataset.c; draw(); });
+    $("#q").oninput = e => { q = e.target.value; drawList(); };
+    drawList();
   };
   draw();
 }
