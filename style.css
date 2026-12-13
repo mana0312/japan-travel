@@ -379,3 +379,23 @@ main > h2::before{
   main > *:nth-child(n+5){animation-delay:.16s}
 }
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- 搜尋框 ---------- */
+.search{
+  width:100%;
+  font-family:inherit;
+  font-size:14px;
+  padding:11px 16px;
+  margin-bottom:14px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:var(--card);
+  color:var(--text);
+  outline:none;
+  box-shadow:var(--shadow);
+  transition:border-color .2s, box-shadow .2s;
+}
+.search:focus{
+  border-color:var(--accent-2);
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--accent-2) 25%, transparent);
+}
