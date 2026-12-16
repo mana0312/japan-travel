@@ -12,31 +12,199 @@
 <main id="app"></main>
 <script src="data.js"></script>
 <script>
-const q = parseInt(new URLSearchParams(location.search).get("day"), 10);
-let cur = (q >= 1 && q <= DATA.days.length) ? q - 1 : 0;
+/* ---------- 資料：儲存在這台裝置的瀏覽器 ---------- */
+const PLAN_KEY = "japanTripPlan2027";
+const isTime = s => /^\d{2}:\d{2}$/.test(s);
+let uid = 0;
+const newId = () => "i" + Date.now().toString(36) + (uid++);
+
+/* 第一次打開時，用 data.js 的預設行程當範本 */
+function seed(){
+  return DATA.days.map(d => ({
+    title: d.title,
+    items: d.items.map(([t, x]) => ({
+      id:newId(), kind:"custom", time:isTime(t) ? t : "",
+      name:x, addr:"", hours:"", note:isTime(t) ? "" : t
+    }))
+  }));
+}
+function load(){
+  try {
+    const s = JSON.parse(localStorage.getItem(PLAN_KEY));
+    if (s && s.length === DATA.days.length) return s;
+  } catch(e){}
+  return seed();
+}
+function save(){ try { localStorage.setItem(PLAN_KEY, JSON.stringify(plan)); } catch(e){} }
+
+let plan = load();
+const q0 = parseInt(new URLSearchParams(location.search).get("day"), 10);
+let cur = (q0 >= 1 && q0 <= DATA.days.length) ? q0 - 1 : 0;
+
+const KIND = { spot:"景點", food:"餐廳", custom:"自訂" };
+
+/* ---------- 畫面 ---------- */
+function itemHtml(it){
+  return `<div class="pi" data-id="${it.id}">
+    <div class="pi-top">
+      <input type="time" class="pi-time" value="${esc(it.time)}" aria-label="時間">
+      <span class="tag k-${it.kind}">${KIND[it.kind]}</span>
+      <input class="pi-name" value="${esc(it.name)}" placeholder="項目名稱">
+    </div>
+    ${it.addr ? `<div class="row"><span class="k">地址</span>${esc(it.addr)}</div>` : ""}
+    ${it.hours ? `<div class="row"><span class="k">營業時間</span>${esc(it.hours)}</div>` : ""}
+    ${it.closed ? `<div class="row"><span class="k">公休</span>${esc(it.closed)}</div>` : ""}
+    <input class="pi-note" value="${esc(it.note)}" placeholder="備註（例如：已預約、票價、集合地點）">
+    <div class="pi-tools">
+      <button class="ibtn" data-act="up" title="上移">↑</button>
+      <button class="ibtn" data-act="down" title="下移">↓</button>
+      ${it.name ? `<a class="ibtn" target="_blank" href="${mapQ(it.name + " " + (it.addr || ""))}">📍 地圖</a>` : ""}
+      <button class="ibtn danger" data-act="del">刪除</button>
+    </div>
+  </div>`;
+}
 
 function draw(){
-  const d = DATA.days[cur];
+  const d = plan[cur], meta = DATA.days[cur];
   $("#app").innerHTML = `<h2>行程表（${fmt(dayDate(0))} – ${fmt(dayDate(DATA.days.length-1))}）</h2>
     <div class="chips">${DATA.days.map((x,i) =>
-      `<button class="chip ${i===cur?"on":""}" data-d="${i}">D${i+1} ${fmt(dayDate(i))}</button>`).join("")}</div>
+      `<button class="chip ${i===cur?"on":""}" data-act="day" data-d="${i}">D${i+1} ${fmt(dayDate(i))}</button>`).join("")}</div>
+
     <div class="card">
-      <div>${tag(d.area)}<span class="muted">Day ${cur+1}・${fmt(dayDate(cur))}</span></div>
-      <h2 style="margin:6px 0 12px">${esc(d.title)}</h2>
-      <ul class="timeline">${d.items.map(([t,x]) => `<li><b>${esc(t)}</b> ${esc(x)}</li>`).join("")}</ul>
+      <div>${tag(meta.area)}<span class="muted">Day ${cur+1}・${fmt(dayDate(cur))}</span></div>
+      <input class="title-input" id="dtitle" value="${esc(d.title)}" placeholder="今天的主題">
+      <div class="plan-items">
+        ${d.items.map(itemHtml).join("") || `<div class="muted" style="padding:10px 0">這天還沒有安排，請用下方按鈕加入。</div>`}
+      </div>
+      <div class="plan-actions">
+        <button class="btn" data-act="add-spot">＋ 從景點選</button>
+        <button class="btn" data-act="add-food">＋ 從餐廳選</button>
+        <button class="btn" data-act="add-custom">＋ 自訂項目</button>
+        <button class="btn" data-act="sort">依時間排序</button>
+      </div>
     </div>
+
     <h2>全部行程總覽</h2>
-    ${DATA.days.map((x,i) => `
-      <div class="card" style="cursor:pointer" data-d="${i}">
-        ${tag(x.area)}<b>D${i+1} ${fmt(dayDate(i))}</b>
-        <div class="muted">${esc(x.title)}</div>
-      </div>`).join("")}`;
-  document.querySelectorAll("[data-d]").forEach(el => el.onclick = () => {
-    cur = +el.dataset.d; draw(); window.scrollTo(0,0);
-  });
+    ${plan.map((x,i) => `
+      <div class="card" style="cursor:pointer" data-act="day" data-d="${i}">
+        ${tag(DATA.days[i].area)}<b>D${i+1} ${fmt(dayDate(i))}</b>
+        <div class="muted">${esc(x.title || "（未命名）")}・${x.items.length} 個項目</div>
+      </div>`).join("")}
+
+    <button class="btn" data-act="reset">還原預設行程</button>`;
   const on = document.querySelector(".chip.on");
   if (on) on.scrollIntoView({ inline:"center", block:"nearest" });
 }
+
+/* ---------- 編輯事件 ---------- */
+$("#app").addEventListener("input", e => {
+  const t = e.target;
+  if (t.id === "dtitle") { plan[cur].title = t.value; save(); return; }
+  const el = t.closest(".pi"); if (!el) return;
+  const item = plan[cur].items.find(x => x.id === el.dataset.id); if (!item) return;
+  if (t.classList.contains("pi-time")) item.time = t.value;
+  else if (t.classList.contains("pi-name")) item.name = t.value;
+  else if (t.classList.contains("pi-note")) item.note = t.value;
+  save();
+});
+
+$("#app").addEventListener("click", e => {
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const act = b.dataset.act, items = plan[cur].items;
+  const el = b.closest(".pi");
+  const idx = el ? items.findIndex(x => x.id === el.dataset.id) : -1;
+
+  if (act === "day") { cur = +b.dataset.d; draw(); window.scrollTo(0, 0); }
+  else if (act === "up" && idx > 0) { [items[idx-1], items[idx]] = [items[idx], items[idx-1]]; save(); draw(); }
+  else if (act === "down" && idx >= 0 && idx < items.length - 1) { [items[idx+1], items[idx]] = [items[idx], items[idx+1]]; save(); draw(); }
+  else if (act === "del" && idx >= 0) { items.splice(idx, 1); save(); draw(); }
+  else if (act === "sort") {
+    items.sort((a, b) => (a.time || "99:99").localeCompare(b.time || "99:99"));
+    save(); draw();
+  }
+  else if (act === "add-custom") {
+    items.push({ id:newId(), kind:"custom", time:"", name:"", addr:"", hours:"", note:"" });
+    save(); draw();
+    const last = [...document.querySelectorAll(".pi-name")].pop();
+    if (last) last.focus();
+  }
+  else if (act === "add-spot") openPicker("spot");
+  else if (act === "add-food") openPicker("food");
+  else if (act === "reset") {
+    if (confirm("確定要還原成預設行程嗎？你修改過的內容會被清除。")) {
+      try { localStorage.removeItem(PLAN_KEY); } catch(e){}
+      plan = seed(); draw();
+    }
+  }
+});
+
+/* ---------- 景點／餐廳選取視窗 ---------- */
+function openPicker(kind){
+  const src = kind === "spot" ? DATA.spots : DATA.food;
+  let area = DATA.days[cur].area, cat = "all", kw = "";
+  const added = new Set();
+
+  const wrap = document.createElement("div");
+  wrap.className = "modal";
+  document.body.appendChild(wrap);
+  document.body.style.overflow = "hidden";
+  const close = () => { wrap.remove(); document.body.style.overflow = ""; };
+  wrap.addEventListener("click", e => { if (e.target === wrap) close(); });
+
+  const drawList = () => {
+    const k = kw.trim().toLowerCase();
+    const list = src.filter(p =>
+      (area === "all" || p.area === area) &&
+      (cat === "all" || p.cat === cat) &&
+      (!k || (p.name + p.addr).toLowerCase().includes(k)));
+    wrap.querySelector("#pkList").innerHTML =
+      list.map(p => {
+        const i = src.indexOf(p);
+        return `<div class="pick">
+          <div class="pick-info">
+            <div>${tag(p.area)}<b>${esc(p.name)}</b></div>
+            <div class="muted">${esc(p.addr)}</div>
+            <div class="muted">🕒 ${esc(p.hours)}</div>
+          </div>
+          <button class="ibtn add ${added.has(i) ? "done" : ""}" data-i="${i}">${added.has(i) ? "✓ 已加入" : "＋ 加入"}</button>
+        </div>`;
+      }).join("") || `<div class="muted" style="padding:16px">找不到符合的項目</div>`;
+  };
+
+  const drawShell = () => {
+    const cats = [...new Set(src.filter(p => p.cat && (area === "all" || p.area === area)).map(p => p.cat))];
+    wrap.innerHTML = `<div class="sheet">
+      <div class="sheet-head">
+        <b>加入${KIND[kind]}到 D${cur+1}（${fmt(dayDate(cur))}）</b>
+        <button class="btn" id="pkDone" style="margin:0">完成</button>
+      </div>
+      <div class="chips">${[["all","全部"],["nagano","長野"],["tokyo","東京"]].map(([k,l]) =>
+        `<button class="chip ${area===k?"on":""}" data-a="${k}">${l}</button>`).join("")}</div>
+      ${cats.length > 1 ? `<div class="chips">
+        <button class="chip ${cat==="all"?"on":""}" data-c="all">全部區域</button>
+        ${cats.map(c => `<button class="chip ${cat===c?"on":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("")}
+      </div>` : ""}
+      <input class="search" id="pkQ" type="search" placeholder="搜尋名稱或地址…" value="${esc(kw)}">
+      <div id="pkList"></div>
+    </div>`;
+    wrap.querySelector("#pkDone").onclick = close;
+    wrap.querySelectorAll("[data-a]").forEach(b => b.onclick = () => { area = b.dataset.a; cat = "all"; drawShell(); });
+    wrap.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { cat = b.dataset.c; drawShell(); });
+    wrap.querySelector("#pkQ").oninput = e => { kw = e.target.value; drawList(); };
+    wrap.querySelector("#pkList").onclick = e => {
+      const btn = e.target.closest("[data-i]"); if (!btn) return;
+      const i = +btn.dataset.i, p = src[i];
+      plan[cur].items.push({
+        id:newId(), kind, time:"", name:p.name, addr:p.addr,
+        hours:p.hours, closed:p.closed, note:""
+      });
+      added.add(i); save(); draw(); drawList();
+    };
+    drawList();
+  };
+  drawShell();
+}
+
 draw();
 </script>
 </body>
