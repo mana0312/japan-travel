@@ -57,6 +57,7 @@ const DATA = {
 
   spots: [
     /* ───────── 長野 ───────── */
+    { area:"nagano", cat:"長野", name:"戶狩溫泉滑雪場", addr:"長野縣飯山市豐田 6356-ニ", hours:" 8:30～17:00（另有排定日期的夜場 18:00～20:00)", closed:"雪季無休", note:"日本最長級別的 SAJ 公認雪包（Mogul）賽道「Spike Line」" },
     { area:"nagano", cat:"長野", name:"白馬八方尾根滑雪場", addr:"長野縣北安曇郡白馬村八方", hours:"約 08:00–16:30（部分日期有夜滑）", closed:"雪季無休", note:"日本最大級雪場，可購 HAKUBA VALLEY 共通券" },
     { area:"nagano", cat:"長野", name:"白馬岩岳滑雪場", addr:"長野縣北安曇郡白馬村北城 12056", hours:"約 08:30–16:00", closed:"雪季無休", note:"山頂景觀台可看北阿爾卑斯山" },
     { area:"nagano", cat:"長野", name:"善光寺", addr:"長野縣長野市長野元善町 491", hours:"本堂約 04:30–16:00（依季節調整）", closed:"無休", note:"可參加「戒壇巡禮」" },
