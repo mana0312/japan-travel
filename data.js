@@ -198,8 +198,8 @@ const DATA = {
   ],
 
   flights: [
-    { type:"去程", date:"1/17", no:"待填", from:"高雄 KHH", to:"東京成田 NRT", dep:"待填", arr:"待填", terminal:"待填", code:"待填" },
-    { type:"回程", date:"1/26", no:"待填", from:"東京成田 NRT", to:"高雄 KHH", dep:"待填", arr:"待填", terminal:"待填", code:"待填" }
+    { type:"去程", date:"1/17", airline:"待填", from:"高雄 KHH", to:"東京成田 NRT", flightNo:"待填", depAirport:"待填", depTime:"待填", arrTime:"待填", terminal:"待填" },
+    { type:"回程", date:"1/26", airline:"待填", from:"東京成田 NRT", to:"高雄 KHH", flightNo:"待填", depAirport:"待填", depTime:"待填", arrTime:"待填", terminal:"待填" }
   ],
 
   routes: [
