@@ -12,15 +12,46 @@
 <main id="app"></main>
 <script src="data.js"></script>
 <script>
+const v = x => (x && x !== "待填") ? esc(x) : `<span class="todo">待填</span>`;
+const place = (name, term) =>
+  term && term !== "待填" ? `${esc(name)}（${esc(term)}）` : `${esc(name)}（<span class="todo">航廈待填</span>）`;
+
 $("#app").innerHTML = `<h2>班機</h2>
   <div class="notice">🛫 國際線建議起飛前 2.5–3 小時抵達機場；行動電源與鋰電池必須隨身攜帶，不可托運。</div>
   ${DATA.flights.map(f => `
-    <div class="card">
-      <div><span class="tag plain">${esc(f.type)}</span><b>${esc(f.date)}　${esc(f.no)}</b></div>
-      <div class="row"><span class="k">出發</span>${esc(f.from)}　${esc(f.dep)}</div>
-      <div class="row"><span class="k">抵達</span>${esc(f.to)}　${esc(f.arr)}</div>
-      <div class="row"><span class="k">航廈</span>${esc(f.terminal)}</div>
-      <div class="row"><span class="k">訂位代號</span>${esc(f.code)}</div>
+    <div class="ticket">
+      <div class="ticket-head">
+        <span class="ticket-type">${esc(f.type)}</span>
+        <span>${esc(f.date)}</span>
+        <span class="ticket-no">${v(f.airline)}　${v(f.no)}</span>
+      </div>
+
+      <div class="ticket-route">
+        <div class="end">
+          <div class="iata">${esc(f.depCode)}</div>
+          <div class="time">${v(f.depTime)}</div>
+          <div class="muted">起飛</div>
+        </div>
+        <div class="path"><span>✈</span></div>
+        <div class="end">
+          <div class="iata">${esc(f.arrCode)}</div>
+          <div class="time">${v(f.arrTime)}</div>
+          <div class="muted">抵達</div>
+        </div>
+      </div>
+
+      <div class="ticket-body">
+        <div class="row"><span class="k">航空公司</span>${v(f.airline)}</div>
+        <div class="row"><span class="k">航班編號</span>${v(f.no)}</div>
+        <div class="row"><span class="k">出發機場</span>${place(f.depAirport, f.depTerminal)}</div>
+        <div class="row"><span class="k">起飛時間</span>${v(f.depTime)}</div>
+        <div class="row"><span class="k">抵達機場</span>${place(f.arrAirport, f.arrTerminal)}</div>
+        <div class="row"><span class="k">抵達時間</span>${v(f.arrTime)}</div>
+        <div class="row"><span class="k">航廈／登機門</span>${v(f.depTerminal)} ／ ${v(f.gate)}</div>
+        <div class="row"><span class="k">訂位代號</span><b class="pnr">${v(f.code)}</b></div>
+        <div class="row"><span class="k">備註</span>${v(f.note)}</div>
+        <a class="btn" target="_blank" href="${mapQ(f.depAirport)}">📍 出發機場地圖</a>
+      </div>
     </div>`).join("")}`;
 </script>
 </body>
