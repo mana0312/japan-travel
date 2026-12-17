@@ -184,12 +184,108 @@ const DATA = {
   ],
 
   food: [
-    { area:"nagano", name:"八方尾根雪場內餐廳", addr:"長野縣北安曇郡白馬村八方（各纜車站周邊）", hours:"約 10:30–15:00", closed:"雪季無休", note:"滑雪日午餐最方便" },
-    { area:"nagano", name:"MIDORI 長野（車站百貨餐廳）", addr:"長野縣長野市南千歲 1-22-6", hours:"依店家，約 11:00–21:00", closed:"依店家", note:"信州蕎麥麵、伴手禮集中" },
-    { area:"tokyo", name:"淺草今半 本店（壽喜燒）", addr:"東京都台東區西淺草 3-1-12", hours:"約 11:30–21:30", closed:"不定休", note:"建議預約" },
-    { area:"tokyo", name:"大黑家天麩羅（天丼）", addr:"東京都台東區淺草 1-38-10", hours:"約 11:00–20:30", closed:"不定休", note:"用餐時段常排隊" },
-    { area:"tokyo", name:"壽司三昧 本店", addr:"東京都中央區築地 4-11-9", hours:"24 小時", closed:"無休", note:"築地早餐好選擇" },
-    { area:"tokyo", name:"一蘭拉麵 新宿中央東口店", addr:"東京都新宿區新宿 3-34-11 B1F", hours:"24 小時", closed:"無休", note:"深夜也能吃" }
+    /* ───── 長野 ───── */
+    { area:"nagano", cat:"其他", price:1, name:"八方尾根雪場內餐廳", addr:"長野縣北安曇郡白馬村八方（各纜車站周邊）", hours:"約 10:30–15:00", closed:"雪季無休", note:"滑雪日午餐最方便" },
+    { area:"nagano", cat:"其他", price:1, name:"MIDORI 長野（車站百貨餐廳）", addr:"長野縣長野市南千歲 1-22-6", hours:"依店家，約 11:00–21:00", closed:"依店家", note:"信州蕎麥麵、伴手禮集中" },
+
+    /* ───── 東京：原有 ───── */
+    { area:"tokyo", cat:"鍋物", price:3, name:"淺草今半 本店（壽喜燒）", addr:"東京都台東區西淺草 3-1-12", hours:"約 11:30–21:30", closed:"不定休", note:"建議預約" },
+    { area:"tokyo", cat:"天婦羅", price:2, name:"大黑家天麩羅（天丼）", addr:"東京都台東區淺草 1-38-10", hours:"約 11:00–20:30", closed:"不定休", note:"用餐時段常排隊" },
+    { area:"tokyo", cat:"壽司", price:3, name:"壽司三昧 本店", addr:"東京都中央區築地 4-11-9", hours:"24 小時", closed:"無休", note:"築地早餐好選擇" },
+    { area:"tokyo", cat:"麵類", price:1, name:"一蘭拉麵 新宿中央東口店", addr:"東京都新宿區新宿 3-34-11 B1F", hours:"24 小時", closed:"無休", note:"深夜也能吃" },
+
+    /* ───── 東京：平價～中價 ───── */
+    { area:"tokyo", cat:"麵類", price:1, name:"うどん 丸香（烏龍麵）", addr:"東京都千代田區神田小川町 3-16", hours:H.noodle, closed:C.unk, note:"烏龍麵，神保町人氣店，用餐時段常排隊" },
+    { area:"tokyo", cat:"麵類", price:1, name:"柴崎亭 つつじヶ丘本店", addr:"調布市・つつじヶ丘（地址請用地圖確認）", hours:H.noodle, closed:C.unk, note:"拉麵、沾麵" },
+    { area:"tokyo", cat:"麵類", price:1, name:"文殊 成増店（もんじゅ）", addr:"板橋區・成增（地址請用地圖確認）", hours:H.noodle, closed:C.unk, note:"蕎麥麵" },
+    { area:"tokyo", cat:"麵類", price:1, name:"麺屋 はやしまる", addr:"（地址請用地圖確認）", hours:H.noodle, closed:C.unk, note:"拉麵、沾麵" },
+    { area:"tokyo", cat:"麵類", price:2, name:"麓屋 京王プラザホテル", addr:"東京都新宿區西新宿 2-2-1 京王廣場飯店內", hours:H.noodle, closed:C.unk, note:"蕎麥麵、日本料理、豬肉涮涮鍋" },
+    { area:"tokyo", cat:"豬排・炸物", price:2, name:"銀座かつかみ（豬排）", addr:"銀座（地址請用地圖確認）", hours:H.tonkatsu, closed:C.unk, note:"豬排" },
+
+    { area:"tokyo", cat:"居酒屋", price:2, name:"こま（居酒屋）", addr:"（地址請用地圖確認）", hours:H.izakaya, closed:C.unk, note:"居酒屋" },
+    { area:"tokyo", cat:"居酒屋", price:2, name:"やまかし 国分寺店", addr:"國分寺（地址請用地圖確認）", hours:H.izakaya, closed:C.unk, note:"居酒屋" },
+    { area:"tokyo", cat:"居酒屋", price:2, name:"全席個室 楽蔵 神田駅前店", addr:"神田站前（地址請用地圖確認）", hours:H.izakaya, closed:C.unk, note:"居酒屋、燒鳥、鍋物，全包廂" },
+    { area:"tokyo", cat:"居酒屋", price:2, name:"なごやめし・地酒 名古屋バル 渋谷店", addr:"澀谷（地址請用地圖確認）", hours:H.izakaya, closed:C.unk, note:"居酒屋、鄉土料理、海鮮（名古屋飯）" },
+    { area:"tokyo", cat:"居酒屋", price:2, name:"れんや 四ツ谷店", addr:"四谷（地址請用地圖確認）", hours:H.izakaya, closed:C.unk, note:"居酒屋、海鮮、日本酒吧" },
+    { area:"tokyo", cat:"居酒屋", price:2, name:"47都道府県の日本酒勢揃い 富士喜商店 池袋本店", addr:"池袋（地址請用地圖確認）", hours:H.izakaya, closed:C.unk, note:"居酒屋、日本酒吧、海鮮" },
+    { area:"tokyo", cat:"居酒屋", price:2, name:"銀座じゃのめ 銀座三丁目店", addr:"銀座三丁目（地址請用地圖確認）", hours:H.izakaya, closed:C.unk, note:"居酒屋、燒鳥、日本酒吧" },
+    { area:"tokyo", cat:"居酒屋", price:2, name:"凛月 新宿店", addr:"新宿（地址請用地圖確認）", hours:H.izakaya, closed:C.unk, note:"居酒屋、鄉土料理、內臟鍋" },
+    { area:"tokyo", cat:"居酒屋", price:2, name:"京の里久 上野店", addr:"上野（地址請用地圖確認）", hours:H.izakaya, closed:C.unk, note:"居酒屋、燒鳥、牛舌" },
+    { area:"tokyo", cat:"居酒屋", price:2, name:"浅草 ASA虎", addr:"淺草（地址請用地圖確認）", hours:H.izakaya, closed:C.unk, note:"居酒屋、海鮮、壽司" },
+    { area:"tokyo", cat:"居酒屋", price:2, name:"日本酒海鮮 居酒屋 牡蠣かき屋 赤羽店", addr:"赤羽（地址請用地圖確認）", hours:H.izakaya, closed:C.unk, note:"居酒屋、牡蠣、日本酒吧" },
+    { area:"tokyo", cat:"居酒屋", price:2, name:"日本橋 うお･希", addr:"日本橋（地址請用地圖確認）", hours:H.izakaya, closed:C.unk, note:"居酒屋、海鮮、關東煮" },
+    { area:"tokyo", cat:"居酒屋", price:2, name:"米と魚 さかなさま 日本橋茅場町店", addr:"日本橋茅場町（地址請用地圖確認）", hours:H.izakaya, closed:C.unk, note:"居酒屋、日本酒吧、海鮮" },
+    { area:"tokyo", cat:"居酒屋", price:2, name:"かぶきんとん 恵比寿", addr:"惠比壽（地址請用地圖確認）", hours:H.izakaya, closed:C.unk, note:"居酒屋、肉料理、內臟鍋" },
+    { area:"tokyo", cat:"居酒屋", price:2, name:"北海道物産 吉祥寺", addr:"吉祥寺（地址請用地圖確認）", hours:H.izakaya, closed:C.unk, note:"居酒屋、海鮮、日本酒吧" },
+    { area:"tokyo", cat:"居酒屋", price:2, name:"個室ダイニング ウメ子の家 有楽町駅前店", addr:"有樂町站前・銀座（地址請用地圖確認）", hours:H.izakaya, closed:C.unk, note:"居酒屋，包廂" },
+
+    { area:"tokyo", cat:"燒鳥・串燒", price:2, name:"鳥道酒場 赤羽店", addr:"赤羽（地址請用地圖確認）", hours:H.yakitori, closed:C.unk, note:"居酒屋、燒鳥、海鮮" },
+    { area:"tokyo", cat:"燒鳥・串燒", price:2, name:"串むすび・博 中目黒", addr:"中目黑（地址請用地圖確認）", hours:H.yakitori, closed:C.unk, note:"居酒屋、燒鳥、炸串" },
+    { area:"tokyo", cat:"燒鳥・串燒", price:2, name:"逢鳥", addr:"（地址請用地圖確認）", hours:H.yakitori, closed:C.unk, note:"燒鳥、雞肉料理、居酒屋" },
+    { area:"tokyo", cat:"燒鳥・串燒", price:2, name:"焼鳥IPPON⁺ Tokyo", addr:"（地址請用地圖確認）", hours:H.yakitori, closed:C.unk, note:"居酒屋、燒鳥、吃到飽" },
+    { area:"tokyo", cat:"燒鳥・串燒", price:2, name:"炭火焼鳥 ももたろう 恵比寿店", addr:"惠比壽（地址請用地圖確認）", hours:H.yakitori, closed:C.unk, note:"燒鳥、居酒屋、餐酒館" },
+
+    { area:"tokyo", cat:"燒肉・鐵板", price:2, name:"焼肉食べ放題ブラックホール 池袋東口店", addr:"池袋東口（地址請用地圖確認）", hours:H.yakiniku, closed:C.unk, note:"燒肉吃到飽" },
+    { area:"tokyo", cat:"燒肉・鐵板", price:2, name:"炭火焼ホルモンぐう 池袋はなれ", addr:"池袋（地址請用地圖確認）", hours:H.yakiniku, closed:C.unk, note:"燒肉、內臟、居酒屋" },
+    { area:"tokyo", cat:"燒肉・鐵板", price:2, name:"鉄板Diner JAKEN 新宿店", addr:"新宿（地址請用地圖確認）", hours:H.yakiniku, closed:C.unk, note:"牛排、鐵板燒、漢堡排" },
+    { area:"tokyo", cat:"燒肉・鐵板", price:2, name:"土蛍 二子玉川店", addr:"二子玉川（地址請用地圖確認）", hours:H.yakiniku, closed:C.unk, note:"文字燒、大阪燒、燒肉" },
+    { area:"tokyo", cat:"燒肉・鐵板", price:3, name:"赤坂 らいもん", addr:"赤坂（地址請用地圖確認）", hours:H.yakiniku, closed:C.unk, note:"燒肉、內臟" },
+
+    { area:"tokyo", cat:"鍋物", price:3, name:"花大根", addr:"（地址請用地圖確認）", hours:H.hotpot, closed:C.unk, note:"涮涮鍋、壽喜燒" },
+
+    { area:"tokyo", cat:"海鮮・日本料理", price:2, name:"Luv.Fish? 東京", addr:"（地址請用地圖確認）", hours:H.izakaya, closed:C.unk, note:"居酒屋、海鮮、海鮮丼" },
+    { area:"tokyo", cat:"海鮮・日本料理", price:3, name:"割烹 船生", addr:"（地址請用地圖確認）", hours:H.kappo, closed:C.unk, note:"割烹料理" },
+    { area:"tokyo", cat:"海鮮・日本料理", price:3, name:"赤坂 蟹江", addr:"赤坂（地址請用地圖確認）", hours:H.kappo, closed:C.unk, note:"日本料理、螃蟹、海鮮" },
+
+    { area:"tokyo", cat:"天婦羅", price:3, name:"XEX ATAGO GREEN HILLS / tempura & sushi An", addr:"愛宕 Green Hills（港區，地址請用地圖確認）", hours:H.fine, closed:C.unk, note:"天婦羅、壽司、涮涮鍋" },
+
+    { area:"tokyo", cat:"中華", price:1, name:"焼売のジョー 西武新宿店", addr:"西武新宿站周邊（地址請用地圖確認）", hours:H.chinese, closed:C.unk, note:"燒賣、居酒屋、飲茶點心" },
+    { area:"tokyo", cat:"中華", price:2, name:"栄華楼 新館", addr:"（地區待確認，請用地圖確認是否在東京）", hours:H.chinese, closed:C.unk, note:"中華料理、居酒屋、拉麵" },
+    { area:"tokyo", cat:"中華", price:2, name:"蓮香楼 銀座店", addr:"銀座（地址請用地圖確認）", hours:H.chinese, closed:C.unk, note:"飲茶點心、中華料理、居酒屋" },
+    { area:"tokyo", cat:"中華", price:2, name:"健康中華 青蓮 六本木一丁目店", addr:"六本木一丁目（地址請用地圖確認）", hours:H.chinese, closed:C.unk, note:"中華料理、擔擔麵" },
+
+    { area:"tokyo", cat:"義式・西餐", price:2, name:"Bistro Carnesio（ビストロ カルネジーオ）", addr:"（地址請用地圖確認）", hours:H.italian, closed:C.unk, note:"餐酒館" },
+    { area:"tokyo", cat:"義式・西餐", price:2, name:"エルヴェッタ", addr:"（地址請用地圖確認）", hours:H.italian, closed:C.unk, note:"義式、義大利麵、居酒屋" },
+    { area:"tokyo", cat:"義式・西餐", price:2, name:"俺のイタリアン 渋谷", addr:"澀谷（地址請用地圖確認）", hours:H.italian, closed:C.unk, note:"義式、披薩、酒吧" },
+    { area:"tokyo", cat:"義式・西餐", price:2, name:"ワイン酒場 ウラッチェ！", addr:"（地址請用地圖確認）", hours:H.italian, closed:C.unk, note:"義式、披薩、葡萄酒吧" },
+    { area:"tokyo", cat:"義式・西餐", price:2, name:"塊 ミートバル 銀座店", addr:"銀座（地址請用地圖確認）", hours:H.italian, closed:C.unk, note:"肉類餐酒館、牛排" },
+
+    { area:"tokyo", cat:"其他", price:2, name:"ローカル渋谷", addr:"澀谷（地址請用地圖確認）", hours:H.izakaya, closed:C.unk, note:"居酒屋、亞洲料理、尼泊爾菜" },
+
+    /* ───── 東京：高級 ───── */
+    { area:"tokyo", cat:"壽司", price:4, name:"日本橋蛎殻町 すぎた", addr:"東京都中央區日本橋蛎殼町 1-33-6", hours:H.sushiHi, closed:C.hi, note:"壽司，高級預約制" },
+    { area:"tokyo", cat:"壽司", price:4, name:"東麻布 天本", addr:"東麻布（地址請用地圖確認）", hours:H.sushiHi, closed:C.hi, note:"壽司，高級預約制" },
+    { area:"tokyo", cat:"壽司", price:4, name:"鮨 さいとう", addr:"東京都港區六本木 1-4-5 Ark Hills South Tower 1F", hours:H.sushiHi, closed:C.hi, note:"壽司，極難預約" },
+    { area:"tokyo", cat:"壽司", price:4, name:"鮨 あらい", addr:"（地址請用地圖確認）", hours:H.sushiHi, closed:C.hi, note:"壽司" },
+    { area:"tokyo", cat:"壽司", price:4, name:"さわ田", addr:"（地址請用地圖確認）", hours:H.sushiHi, closed:C.hi, note:"壽司" },
+    { area:"tokyo", cat:"壽司", price:4, name:"三谷", addr:"（地址請用地圖確認）", hours:H.sushiHi, closed:C.hi, note:"壽司" },
+    { area:"tokyo", cat:"壽司", price:4, name:"鮨 なんば 日比谷", addr:"日比谷（地址請用地圖確認）", hours:H.sushiHi, closed:C.hi, note:"壽司" },
+    { area:"tokyo", cat:"壽司", price:4, name:"島津", addr:"（地址請用地圖確認）", hours:H.sushiHi, closed:C.hi, note:"壽司" },
+    { area:"tokyo", cat:"壽司", price:4, name:"鮨 尚充", addr:"（地址請用地圖確認）", hours:H.sushiHi, closed:C.hi, note:"壽司" },
+
+    { area:"tokyo", cat:"海鮮・日本料理", price:4, name:"新ばし 星野", addr:"新橋（地址請用地圖確認）", hours:H.kappo, closed:C.hi, note:"日本料理" },
+    { area:"tokyo", cat:"海鮮・日本料理", price:4, name:"松川", addr:"（地址請用地圖確認）", hours:H.kappo, closed:C.hi, note:"日本料理" },
+    { area:"tokyo", cat:"海鮮・日本料理", price:4, name:"銀座 しのはら", addr:"銀座（地址請用地圖確認）", hours:H.kappo, closed:C.hi, note:"日本料理" },
+    { area:"tokyo", cat:"海鮮・日本料理", price:4, name:"末冨", addr:"（地址請用地圖確認）", hours:H.kappo, closed:C.hi, note:"日本料理" },
+
+    { area:"tokyo", cat:"天婦羅", price:4, name:"たきや", addr:"（地址請用地圖確認）", hours:H.fine, closed:C.hi, note:"天婦羅" },
+
+    { area:"tokyo", cat:"燒鳥・串燒", price:3, name:"かさ原", addr:"（地址請用地圖確認）", hours:H.yakitori, closed:C.hi, note:"燒鳥，需預約" },
+    { area:"tokyo", cat:"燒鳥・串燒", price:3, name:"鳥しき", addr:"（地址請用地圖確認）", hours:H.yakitori, closed:C.hi, note:"燒鳥，需預約" },
+
+    { area:"tokyo", cat:"中華", price:4, name:"茶禅華", addr:"（地址請用地圖確認）", hours:H.fine, closed:C.hi, note:"中華料理" },
+
+    { area:"tokyo", cat:"義式・西餐", price:3, name:"アカ（スペイン料理）", addr:"（地址請用地圖確認）", hours:H.fine, closed:C.unk, note:"西班牙料理" },
+    { area:"tokyo", cat:"義式・西餐", price:3, name:"ペレグリーノ", addr:"（地址請用地圖確認）", hours:H.fine, closed:C.unk, note:"義式料理" },
+    { area:"tokyo", cat:"義式・西餐", price:3, name:"グルマンディーズ ビストロ", addr:"（地址請用地圖確認）", hours:H.fine, closed:C.unk, note:"餐酒館" },
+
+    { area:"tokyo", cat:"法式・創意", price:4, name:"蒼", addr:"（地址請用地圖確認）", hours:H.fine, closed:C.hi, note:"創意料理、法式" },
+    { area:"tokyo", cat:"法式・創意", price:4, name:"カンテサンス", addr:"東京都品川區北品川 6-7-29 Garden City 品川御殿山 1F", hours:H.fine, closed:C.hi, note:"法式，米其林三星" },
+    { area:"tokyo", cat:"法式・創意", price:4, name:"トレイス", addr:"（地址請用地圖確認）", hours:H.fine, closed:C.hi, note:"創意料理、法式" },
+    { area:"tokyo", cat:"法式・創意", price:4, name:"SUGALABO", addr:"（地址請用地圖確認）", hours:H.fine, closed:C.hi, note:"創意法式" },
+    { area:"tokyo", cat:"法式・創意", price:4, name:"レフェルヴェソンス", addr:"東京都港區西麻布 2-26-4", hours:H.fine, closed:C.hi, note:"法式" },
+    { area:"tokyo", cat:"法式・創意", price:4, name:"ロオジエ", addr:"東京都中央區銀座 7-5-5 資生堂大樓", hours:H.fine, closed:C.hi, note:"法式" },
+    { area:"tokyo", cat:"法式・創意", price:4, name:"ガストロノミー ジョエル・ロブション", addr:"東京都目黑區三田 1-13-1 惠比壽花園廣場內", hours:H.fine, closed:C.hi, note:"法式，著裝有規定" }
   ],
 
   hotels: [
