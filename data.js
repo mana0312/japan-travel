@@ -1,3 +1,20 @@
+/* 餐廳營業時間範本（標「估」為同類店家常見時段） */
+const H = {
+  noodle:"約 11:00–15:00、17:30–21:00（估）",
+  tonkatsu:"約 11:00–15:00、17:00–21:00（估）",
+  izakaya:"約 17:00–23:00（估）",
+  yakitori:"約 17:00–23:00（估）",
+  yakiniku:"約 11:30–23:00（估）",
+  hotpot:"約 11:30–15:00、17:00–22:00（估）",
+  chinese:"約 11:30–15:00、17:30–22:00（估）",
+  italian:"約 11:30–15:00、17:00–23:00（估）",
+  kappo:"午餐約 12:00–14:00、晚餐約 18:00–22:00（估，多需預約）",
+  sushiHi:"晚餐約 18:00 與 20:30 兩個入席時段（估，需預約）",
+  fine:"午餐約 12:00–14:00、晚餐約 18:00–21:00（估，需預約）"
+};
+const C = { unk:"請確認官網／Tabelog", hi:"多為週日或假日休（請確認）" };
+
+/* ======================== 資料區：直接修改這裡 ======================== */
 const DATA = {
   start: [2027, 0, 17], // 年, 月(0=一月), 日
 
@@ -57,7 +74,6 @@ const DATA = {
 
   spots: [
     /* ───────── 長野 ───────── */
-    { area:"nagano", cat:"長野", name:"戶狩溫泉滑雪場", addr:"長野縣飯山市豐田 6356-ニ", hours:" 8:30～17:00（另有排定日期的夜場 18:00～20:00)", closed:"雪季無休", note:"日本最長級別的 SAJ 公認雪包（Mogul）賽道「Spike Line」" },
     { area:"nagano", cat:"長野", name:"白馬八方尾根滑雪場", addr:"長野縣北安曇郡白馬村八方", hours:"約 08:00–16:30（部分日期有夜滑）", closed:"雪季無休", note:"日本最大級雪場，可購 HAKUBA VALLEY 共通券" },
     { area:"nagano", cat:"長野", name:"白馬岩岳滑雪場", addr:"長野縣北安曇郡白馬村北城 12056", hours:"約 08:30–16:00", closed:"雪季無休", note:"山頂景觀台可看北阿爾卑斯山" },
     { area:"nagano", cat:"長野", name:"善光寺", addr:"長野縣長野市長野元善町 491", hours:"本堂約 04:30–16:00（依季節調整）", closed:"無休", note:"可參加「戒壇巡禮」" },
@@ -181,6 +197,14 @@ const DATA = {
     { area:"tokyo", cat:"近郊自然", name:"鳩之巢溪谷（鳩ノ巣渓谷）", addr:"東京都西多摩郡奧多摩町鳩ノ巣", hours:"全天開放（建議白天）", closed:"無休", note:"紅葉名所，冬季較冷清" },
     { area:"tokyo", cat:"近郊自然", name:"讀賣樂園（よみうりランド）", addr:"東京都稻城市矢野口 4015-1", hours:"遊樂園約 10:00–20:00；Jewellumination 日落後點燈", closed:"依官網", note:"燈飾通常持續到春季" },
 
+    /* ───────── 季節限定（本次 1 月不適用） ───────── */
+    { area:"tokyo", cat:"季節限定", name:"千鳥淵（櫻花）", addr:"東京都千代田區九段南 2 丁目 千鳥淵綠道", hours:"全天開放；夜櫻約 18:00–21:00", closed:"無休", note:"櫻花季約 3 月底至 4 月初，本次不適用" },
+    { area:"tokyo", cat:"季節限定", name:"目黑川（櫻花）", addr:"東京都目黑區・品川區 目黑川沿岸", hours:"全天開放", closed:"無休", note:"櫻花季約 3 月底至 4 月初，本次不適用" },
+    { area:"tokyo", cat:"季節限定", name:"隅田川花火大會", addr:"東京都隅田川 淺草・櫻橋周邊", hours:"通常 7 月最後週六 19:00 左右", closed:"一年一次", note:"夏季限定，本次不適用" },
+    { area:"tokyo", cat:"季節限定", name:"神宮外苑銀杏並木", addr:"東京都新宿區霞丘町（神宮外苑）", hours:"全天開放", closed:"無休", note:"銀杏約 11 月下旬至 12 月上旬，本次不適用" },
+    { area:"tokyo", cat:"季節限定", name:"東京灣納涼船", addr:"東京都港區海岸 1-12-2（竹芝客船碼頭）", hours:"夏季約 19:00–21:00", closed:"依營運季", note:"夏季限定，本次不適用" },
+    { area:"tokyo", cat:"季節限定", name:"小笠原諸島", addr:"東京都小笠原村（竹芝港搭「小笠原丸」約 24 小時）", hours:"依船班", closed:"船班約每週 1 班", note:"需至少 6 天行程，本次不適合" },
+    { area:"tokyo", cat:"季節限定", name:"伊豆七島", addr:"東京都（大島、新島等，竹芝港搭船）", hours:"依船班", closed:"依船班", note:"需另外安排行程，本次不適合" }
   ],
 
   food: [
@@ -330,11 +354,11 @@ const DATA = {
   ],
 
   packing: {
-    "證件／金錢": ["護照", "國際駕照", "身分證", "健保卡", "駕照", "駕照日文譯本","機票", "雪場票券", "保險資料", "票券", "原子筆", "飯店預約資料", "餐廳預約資料", "行程表", "緊急連絡電話", "Visit Japan Web QR Code","日圓現金","信用卡","旅平險資料","網卡／eSIM"],
-    "滑雪裝備": ["雪衣", "雪褲", "排汗衣*2件", "排汗褲*2件", "手套", "內層手套", "雪鏡", "安全帽", "面罩", "脖圍", "雪襪", "護膝", "防摔褲", "護肘", "護腕", "耳機", "毛帽"],
-    "衣物": ["發熱衣*3", "刷毛褲*3", "厚外套*3", "厚襪*3", "內衣", "內褲", "防水雪靴(加防滑鞋套/冰爪)", "圍巾", "毛帽", "室內鞋", "耳罩"],
-    "盥洗保養": ["暖暖包", "指甲刀", "面膜", "化妝品", "護唇膏", "乳液", "防蚊液", "防蚊噴霧", "防曬", "凡士林", "濕紙巾", "衛生紙", "衛生棉", "乾洗手", "酒精", "塑膠袋", "夾鏈袋", "傘/雨衣", "太陽眼鏡", "OK蹦", "暈車藥/胃薬/感冒薬/頭痛薬等等常備薬", "衣架", "曬鞋架", "化妝品", "牙線棒", "棉花棒", "卸妝水/卸妝乳", "保溫杯"],
-    "電子產品": ["手機", "行李秤", "SIM卡", "行動電源", "充電頭", "充電線", "相機", "記憶卡", "電池", "腳架", "運動相機"],
+    "證件／金錢": ["護照","電子機票／登機證","Visit Japan Web QR Code","日圓現金","信用卡","旅平險資料","網卡／eSIM"],
+    "滑雪裝備": ["雪衣","雪褲","防水手套","雪鏡","毛帽／安全帽","脖圍／面罩","排汗內衣","滑雪襪","暖暖包"],
+    "衣物": ["發熱衣","刷毛中層","羽絨外套","防滑雪靴","換洗衣物","睡衣","東京用外出鞋"],
+    "盥洗保養": ["牙刷牙膏","保濕乳液","護唇膏","防曬","洗面乳","隱形眼鏡／眼鏡"],
+    "電子產品": ["手機充電器","行動電源（隨身，不可托運）","相機","耳機"],
     "藥品": ["個人常備藥","感冒藥","腸胃藥","OK 繃"]
   }
 };
@@ -356,7 +380,7 @@ const NOTICE = `<div class="notice">⚠️ 營業時間僅供參考，季節與�
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const mapQ = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+const mapQ = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q.replace(/（[^）]*）/g, "").trim());
 const mapDir = (o,d) => `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(o)}&destination=${encodeURIComponent(d)}&travelmode=transit`;
 const dayDate = i => new Date(DATA.start[0], DATA.start[1], DATA.start[2] + i);
 const fmt = d => `${d.getMonth()+1}/${d.getDate()}（${W[d.getDay()]}）`;
@@ -374,7 +398,7 @@ function renderLayout(){
   if (active) active.scrollIntoView({ inline:"center", block:"nearest" });
 }
 
-/* 景點、餐廳共用列表（含分區篩選＋搜尋） */
+/* 景點共用列表（含分區篩選＋搜尋） */
 function renderPlaces(title, list){
   let area = "all", cat = "all", q = "";
   const inArea = p => area === "all" || p.area === area;
@@ -412,6 +436,86 @@ function renderPlaces(title, list){
       <div id="list"></div>`;
     document.querySelectorAll("[data-a]").forEach(b => b.onclick = () => { area = b.dataset.a; cat = "all"; draw(); });
     document.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { cat = b.dataset.c; draw(); });
+    $("#q").oninput = e => { q = e.target.value; drawList(); };
+    drawList();
+  };
+  draw();
+}
+
+/* 餐廳專用：類別＋價位排序 */
+const PRICE = {
+  1:{ sym:"¥",    txt:"約 ¥1,000–3,000" },
+  2:{ sym:"¥¥",   txt:"約 ¥3,000–6,000" },
+  3:{ sym:"¥¥¥",  txt:"約 ¥6,000–15,000" },
+  4:{ sym:"¥¥¥¥", txt:"約 ¥15,000 以上" }
+};
+const CUISINE_ORDER = ["麵類","豬排・炸物","居酒屋","燒鳥・串燒","燒肉・鐵板","鍋物","海鮮・日本料理","天婦羅","壽司","中華","義式・西餐","法式・創意","其他"];
+
+function renderRestaurants(){
+  const list = DATA.food;
+  let area = "all", price = "all", cat = "all", sort = "cat-asc", q = "";
+  const SORTS = [["cat-asc","類別＋價錢低→高"],["cat-desc","類別＋價錢高→低"],["asc","價錢低→高"],["desc","價錢高→低"]];
+  const ci = c => { const i = CUISINE_ORDER.indexOf(c); return i < 0 ? 99 : i; };
+
+  const card = p => { const pr = PRICE[p.price]; return `
+    <div class="card">
+      <div>${tag(p.area)}<span class="tag price">${pr.sym}</span><b>${esc(p.name)}</b></div>
+      <div class="row"><span class="k">類別</span>${esc(p.cat)}</div>
+      <div class="row"><span class="k">預算</span>${pr.txt}（每人，推估）</div>
+      <div class="row"><span class="k">地址</span>${esc(p.addr)}</div>
+      <div class="row"><span class="k">營業時間</span>${esc(p.hours)}</div>
+      <div class="row"><span class="k">公休</span>${esc(p.closed)}</div>
+      ${p.note ? `<div class="row"><span class="k">備註</span>${esc(p.note)}</div>` : ""}
+      <a class="btn" target="_blank" href="${mapQ(p.name + " " + p.addr)}">📍 Google 地圖</a>
+    </div>`; };
+
+  const drawList = () => {
+    const k = q.trim().toLowerCase();
+    const items = list.filter(p =>
+      (area === "all" || p.area === area) &&
+      (price === "all" || p.price === +price) &&
+      (cat === "all" || p.cat === cat) &&
+      (!k || (p.name + p.addr + p.cat + (p.note || "")).toLowerCase().includes(k)));
+    const dir = sort.endsWith("desc") ? -1 : 1;
+    const byPrice = (a, b) => (a.price - b.price) * dir;
+    let html;
+    if (sort.startsWith("cat")) {
+      const cats = [...new Set(items.map(p => p.cat))].sort((a, b) => ci(a) - ci(b));
+      html = cats.map(c => {
+        const g = items.filter(p => p.cat === c).sort(byPrice);
+        return `<h3 class="grp">${esc(c)} <span class="muted">${g.length}</span></h3>` + g.map(card).join("");
+      }).join("");
+    } else {
+      html = items.slice().sort(byPrice).map(card).join("");
+    }
+    $("#list").innerHTML =
+      `<div class="muted" style="margin-bottom:6px">共 ${items.length} 筆</div>` +
+      (html || `<div class="card muted">找不到符合的項目</div>`);
+  };
+
+  const draw = () => {
+    const cats = [...new Set(list.filter(p => area === "all" || p.area === area).map(p => p.cat))]
+      .sort((a, b) => ci(a) - ci(b));
+    $("#app").innerHTML = `<h2>餐廳地址＆營業時間</h2>
+      <div class="notice">🍜 價位為依料理類型的推估範圍；營業時間標「（估）」的是同類店家常見時段。高級餐廳幾乎都需事先預約，請以 Tabelog 或官網為準。</div>
+      <div class="chips">${[["all","全部"],["nagano","長野"],["tokyo","東京"]].map(([v,l]) =>
+        `<button class="chip ${area===v?"on":""}" data-a="${v}">${l}</button>`).join("")}</div>
+      <div class="chips">
+        <button class="chip ${price==="all"?"on":""}" data-p="all">全部價位</button>
+        ${[1,2,3,4].map(n => `<button class="chip ${price==n?"on":""}" data-p="${n}">${PRICE[n].sym}</button>`).join("")}
+      </div>
+      <div class="chips">
+        <button class="chip ${cat==="all"?"on":""}" data-c="all">全部類別</button>
+        ${cats.map(c => `<button class="chip ${cat===c?"on":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("")}
+      </div>
+      <div class="chips">${SORTS.map(([v,l]) =>
+        `<button class="chip ${sort===v?"on":""}" data-s="${v}">${l}</button>`).join("")}</div>
+      <input class="search" id="q" type="search" placeholder="搜尋店名、地區或類別…" value="${esc(q)}">
+      <div id="list"></div>`;
+    document.querySelectorAll("[data-a]").forEach(b => b.onclick = () => { area = b.dataset.a; cat = "all"; draw(); });
+    document.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { price = b.dataset.p; draw(); });
+    document.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { cat = b.dataset.c; draw(); });
+    document.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { sort = b.dataset.s; draw(); });
     $("#q").oninput = e => { q = e.target.value; drawList(); };
     drawList();
   };
