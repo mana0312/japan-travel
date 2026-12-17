@@ -306,7 +306,7 @@ const DATA = {
   ],
 
   hotels: [
-    { area:"nagano", name:"ヴィラ美やもと", in:"1/17", out:"1/22", nights:5, addr:"待填", tel:"待填", code:"待填", note:"建議選可步行到纜車站或有接駁的飯店" },
+    { area:"nagano", name:"ヴィラ美やもと", in:"1/17", out:"1/22", nights:5, addr:"〒389-2411 長野県飯山市大字豊田6751", tel:"+81 269-65-2224", code:"　", note:"建議選可步行到纜車站或有接駁的飯店" },
     { area:"nagano", name:"長野站周邊飯店（待填）", in:"1/20", out:"1/21", nights:1, addr:"待填", tel:"待填", code:"待填", note:"選靠近車站，隔天搭電鐵方便" },
     { area:"tokyo", name:"東京飯店（待填）", in:"1/21", out:"1/26", nights:5, addr:"待填", tel:"待填", code:"待填", note:"上野、淺草、東京站一帶往成田方便" }
   ],
