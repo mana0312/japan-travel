@@ -587,116 +587,16 @@ main > h2::before{
 .ibtn.add{flex:0 0 auto;color:var(--accent);border-color:color-mix(in srgb, var(--accent) 40%, transparent);padding:6px 14px}
 .ibtn.add.done{color:#fff;background:var(--ok);border-color:var(--ok)}
 
-/* ---------- 行程編輯 ---------- */
-.title-input{
-  width:100%;
+/* ---------- 餐廳：價位標籤與類別標題 ---------- */
+.tag.price{color:var(--gold);letter-spacing:.05em}
+.grp{
+  display:flex; align-items:center; gap:8px;
   font-family:var(--serif);
-  font-size:19px;
+  font-size:16px;
   font-weight:700;
-  letter-spacing:.06em;
-  color:var(--text);
-  background:transparent;
-  border:none;
-  border-bottom:1px dashed var(--line);
-  padding:6px 0;
-  margin:8px 0 14px;
-  outline:none;
+  letter-spacing:.08em;
+  margin:22px 0 10px;
+  padding-bottom:6px;
+  border-bottom:1px solid var(--line);
 }
-.title-input:focus{border-bottom-color:var(--accent-2)}
-
-.pi{
-  background:var(--bg);
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:12px 14px;
-  margin-bottom:10px;
-}
-.pi-top{display:flex;align-items:center;gap:8px;margin-bottom:6px}
-.pi-time{
-  flex:0 0 auto;
-  font-family:var(--serif);
-  font-size:15px;
-  color:var(--accent);
-  padding:6px 8px;
-  border:1px solid var(--line);
-  border-radius:8px;
-  background:var(--card);
-}
-.pi-name,.pi-note{
-  font-family:inherit;
-  color:var(--text);
-  background:transparent;
-  border:none;
-  outline:none;
-  min-width:0;
-}
-.pi-name{flex:1;font-size:15px;font-weight:700;letter-spacing:.03em;padding:6px 2px;border-bottom:1px solid transparent}
-.pi-name:focus,.pi-note:focus{border-bottom-color:var(--accent-2)}
-.pi-note{
-  width:100%;
-  font-size:13px;
-  color:var(--sub);
-  padding:6px 2px;
-  margin-top:6px;
-  border-bottom:1px dashed var(--line);
-}
-.pi .tag{margin-right:0;flex:0 0 auto}
-.tag.k-spot{color:var(--accent)}
-.tag.k-food{color:var(--ok)}
-.tag.k-custom{color:var(--gold)}
-
-.pi-tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.ibtn{
-  font-family:inherit;
-  font-size:12px;
-  text-decoration:none;
-  color:var(--sub);
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:999px;
-  padding:4px 12px;
-  cursor:pointer;
-  transition:all .2s;
-}
-.ibtn:hover{color:var(--accent);border-color:var(--accent-2)}
-.ibtn.danger:hover{color:var(--tokyo);border-color:var(--tokyo)}
-
-.plan-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-.plan-actions .btn{margin-top:6px}
-
-/* ---------- 選取視窗 ---------- */
-.modal{
-  position:fixed; inset:0; z-index:50;
-  background:rgba(15,22,34,.5);
-  -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
-  display:flex; align-items:flex-end; justify-content:center;
-}
-@media (min-width:700px){.modal{align-items:center}}
-.sheet{
-  width:100%; max-width:640px;
-  max-height:88vh;
-  overflow-y:auto;
-  background:var(--bg);
-  border-radius:22px 22px 0 0;
-  padding:18px 16px 28px;
-  box-shadow:0 -10px 40px rgba(0,0,0,.25);
-  animation:rise .3s cubic-bezier(.2,.8,.2,1) both;
-}
-@media (min-width:700px){.sheet{border-radius:22px}}
-.sheet-head{
-  display:flex; justify-content:space-between; align-items:center; gap:10px;
-  margin-bottom:12px;
-  font-family:var(--serif);
-}
-.pick{
-  display:flex; align-items:center; gap:10px;
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:12px 14px;
-  margin-bottom:8px;
-}
-.pick-info{flex:1;min-width:0;font-size:14px}
-.pick-info .muted{margin-top:2px}
-.ibtn.add{flex:0 0 auto;color:var(--accent);border-color:color-mix(in srgb, var(--accent) 40%, transparent);padding:6px 14px}
-.ibtn.add.done{color:#fff;background:var(--ok);border-color:var(--ok)}
+.grp .muted{font-weight:400}
