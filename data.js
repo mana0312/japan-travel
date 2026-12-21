@@ -313,17 +313,17 @@ const DATA = {
   flights: [
     {
       type:"去程", date:"1/17（日）",
-      airline:"待填", no:"待填",
-      depCode:"KHH", depAirport:"高雄國際機場", depTerminal:"待填", depTime:"待填",
-      arrCode:"NRT", arrAirport:"東京成田國際機場", arrTerminal:"待填", arrTime:"待填",
+      airline:"台灣虎航", no:"IT280",
+      depCode:"KHH", depAirport:"高雄國際機場", depTerminal:"Terminal 2", depTime:"08:00 AM",
+      arrCode:"NRT", arrAirport:"東京成田國際機場", arrTerminal:"Terminal 2", arrTime:"12:10 PM",
       gate:"待填", code:"待填",
       note:"抵達後搭成田特快 N'EX 前往東京站，再轉北陸新幹線至長野"
     },
     {
       type:"回程", date:"1/26（二）",
-      airline:"待填", no:"待填",
-      depCode:"NRT", depAirport:"東京成田國際機場", depTerminal:"待填", depTime:"待填",
-      arrCode:"KHH", arrAirport:"高雄國際機場", arrTerminal:"待填", arrTime:"待填",
+      airline:"Jetstar", no:"GK17",
+      depCode:"NRT", depAirport:"東京成田國際機場", depTerminal:"Terminal 3", depTime:"9:25 AM",
+      arrCode:"KHH", arrAirport:"高雄國際機場", arrTerminal:"", arrTime:"13:10 PM",
       gate:"待填", code:"待填",
       note:"建議起飛前 3.5 小時從東京站搭 N'EX，行動電源需隨身攜帶"
     }
